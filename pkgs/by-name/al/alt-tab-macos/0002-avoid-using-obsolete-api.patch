@@ -1,6 +1,6 @@
 --- a/src/macos/SystemPermissions.swift
 +++ b/src/macos/SystemPermissions.swift
-@@ -263,28 +263,7 @@ class ScreenRecordingPermission {
+@@ -330,28 +330,7 @@
  
      // note: shows the system prompt if there's no permission
      private static func isGrantedOnSomeDisplay() -> Bool? {
@@ -30,7 +30,7 @@
      }
  
      @available(macOS 12.3, *)
-@@ -302,22 +281,6 @@ class ScreenRecordingPermission {
+@@ -369,22 +348,6 @@
          }
      }
  
