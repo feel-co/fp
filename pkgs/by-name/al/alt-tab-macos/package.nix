@@ -256,13 +256,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "alt-tab-macos";
-  version = "11.10.2";
+  version = "11.12.0";
 
   src = fetchFromGitHub {
     owner = "lwouis";
     repo = "alt-tab-macos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Yf9+137rsvfuVwZicTR+tpuaMrOQ5E3x2BC7J1rocwM=";
+    hash = "sha256-AOLxbWq3F2WUYXTCLOgR7AgN/GSKr5jG7nMLI6nQMqE=";
   };
 
   nativeBuildInputs = [
