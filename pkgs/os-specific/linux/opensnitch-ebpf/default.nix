@@ -6,6 +6,7 @@
   llvmPackages,
   elfutils,
   flex,
+  bpftools,
   bison,
   bc,
   opensnitch,
@@ -28,19 +29,29 @@ stdenv.mkDerivation rec {
       url = "https://github.com/evilsocket/opensnitch/commit/614537c92ec82f54f76a45fb406ad2fb6e6fa618.patch?full_index=1";
       hash = "sha256-FCJfDhgmnm1GXPDaxr+YpVWTRrwBvjVzvGdZSFB6SqQ=";
     })
+    (fetchpatch2 {
+      name = "fix-llvm23.patch";
+      relative = "ebpf_prog";
+      url = "https://github.com/evilsocket/opensnitch/pull/1748.patch";
+      hash = "sha256-21jDhzT3AGtozpeNQQsol00SKV32mf0QAa8DJK4/baU=";
+    })
   ];
 
   sourceRoot = "${src.name}/ebpf_prog";
 
-  nativeBuildInputs = with llvmPackages; [
+  nativeBuildInputs = [
     bc
     bison
-    clang
+    bpftools
     clang-tools
     elfutils
     flex
-    libllvm
+    llvmPackages.clang
+    llvmPackages.libllvm
   ];
+
+  # needed for btf
+  hardeningDisable = [ "zerocallusedregs" ];
 
   env.NIX_CFLAGS_COMPILE =
     # We set -fno-stack-protector here to work around a clang regression.
@@ -54,6 +65,7 @@ stdenv.mkDerivation rec {
   env.KERNEL_VER = kernel.modDirVersion;
   env.KERNEL_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/source";
   env.KERNEL_HEADERS = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+  env.VMLINUX_BTF = "${kernel.dev}/vmlinux";
 
   extraConfig = ''
     CONFIG_UPROBE_EVENTS=y
